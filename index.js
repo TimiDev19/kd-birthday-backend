@@ -8,6 +8,17 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 app.use(cors());
 
+mongoose.connect("mongodb+srv://admin:admin@backenddb.svafxdu.mongodb.net/?appName=BackendDB")
+    .then(() => {
+        console.log("connected to db")
+        app.listen(8080, () => {
+            console.log("server running on port 8080 now")
+        })
+    })
+    .catch(() => {
+        console.log("connection failed")
+    })
+
 app.get('/', (req, res) => {
     res.send("Hello from Node API")
 })
@@ -36,14 +47,3 @@ app.post('/api/messages', async (req, res) => {
         });
     }
 })
-
-mongoose.connect("mongodb+srv://admin:admin@backenddb.svafxdu.mongodb.net/?appName=BackendDB")
-    .then(() => {
-        console.log("connected to db")
-        app.listen(8080, () => {
-            console.log("server running on port 8080")
-        })
-    })
-    .catch(() => {
-        console.log("connection failed")
-    })
